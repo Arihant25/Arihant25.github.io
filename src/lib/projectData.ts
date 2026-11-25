@@ -13,6 +13,22 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
+		name: 'Timer Dock',
+		codeUrl: 'https://github.com/Arihant25/timer-dock',
+		coverImage: '/projects/timer-dock/timer-dock-1.png',
+		screenshots: [
+			'/projects/timer-dock/timer-dock-2.png',
+			'/projects/timer-dock/timer-dock-3.png',
+			'/projects/timer-dock/timer-dock-4.png'
+		],
+		description:
+			"I was studying for an end-semester exam and using the Clock app on Windows 11 to time myself. I had to keep it as an always open overlay on my screen to see the time, but then I realised I could just put it on my PowerToys Dock. Surprisingly I didn't find any other PowerToys extensions which could do this, so I made one myself.",
+		shortDescription: 'A PowerToys extension that puts a timer and stopwatch on the Command Palette Dock',
+		year: 2026,
+		technologies: ['C#', '.NET', 'WinRT', 'PowerToys', 'MSIX'],
+		slug: 'timer-dock'
+	},
+	{
 		name: 'Custom Dock Text',
 		codeUrl: 'https://github.com/Arihant25/custom-dock-text',
 		deployedUrl: 'https://apps.microsoft.com/detail/9P4DH4N33GLQ',
