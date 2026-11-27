@@ -15,6 +15,7 @@ export const projects: Project[] = [
 	{
 		name: 'Timer Dock',
 		codeUrl: 'https://github.com/Arihant25/timer-dock',
+		deployedUrl: 'https://apps.microsoft.com/detail/9P396CLBTXWM',
 		coverImage: '/projects/timer-dock/timer-dock-1.png',
 		screenshots: [
 			'/projects/timer-dock/timer-dock-2.png',
