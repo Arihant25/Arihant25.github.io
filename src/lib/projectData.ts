@@ -13,6 +13,24 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
+		name: 'cc-gui',
+		codeUrl: 'https://github.com/Arihant25/cc-gui',
+		deployedUrl: 'https://arihant25.github.io/cc-gui/',
+		coverImage: '/projects/cc-gui/cover.png',
+		screenshots: [
+			'/projects/cc-gui/1.png',
+			'/projects/cc-gui/2.png',
+			'/projects/cc-gui/3.png',
+			'/projects/cc-gui/4.png'
+		],
+		description:
+			"One day I had to send my laptop away for repairs and found myself with just my phone. Claude Code runs fine in Termux, but working in a terminal on a six-inch screen got old fast, so I started turning it into a proper app. Everything, from the first line of code to the website and the demo video, was built on that phone, a Pixel 6a.\n\ncc-gui is a web app you install from Chrome. It talks to a small Node server in Termux that drives Claude Code through the Agent SDK. You can pick any folder on the phone, approve edits with the diff in front of you, keep an eye on your usage limits, and watch the phone's screen live while Claude taps through apps over adb. Nothing runs on another machine.",
+		shortDescription: 'A Claude Code app for Android that runs entirely on the phone, through Termux',
+		year: 2026,
+		technologies: ['JavaScript', 'Preact', 'Node.js', 'Claude Agent SDK', 'Termux', 'adb'],
+		slug: 'cc-gui'
+	},
+	{
 		name: 'Timer Dock',
 		codeUrl: 'https://github.com/Arihant25/timer-dock',
 		deployedUrl: 'https://apps.microsoft.com/detail/9P396CLBTXWM',
