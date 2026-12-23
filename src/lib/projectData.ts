@@ -13,6 +13,25 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
+		name: 'Souvenir',
+		deployedUrl: 'https://souvenir.arihanttr.workers.dev',
+		coverImage: '/projects/souvenir/souvenir-1.png',
+		screenshots: [
+			'/projects/souvenir/souvenir-2.png',
+			'/projects/souvenir/souvenir-3.png',
+			'/projects/souvenir/souvenir-4.png',
+			'/projects/souvenir/souvenir-5.png',
+			'/projects/souvenir/souvenir-6.png'
+		],
+		description:
+			"My parents are learning German and needed something to help them prepare for their B1 exam. I made them an app that follows the official word lists and the exam format. It picks the next lesson each day, so they only have to press one button.\n\nSouvenir is the version for everyone. It teaches German, French, Telugu and Odia from the first letter. You can learn several at once and switch between them on the first page. Each unit explains one piece of grammar in simple English. Words come back for review just before you would forget them. If you get something wrong, you can open the rule right there.\n\nIt opens on the first lesson without an account, and it works offline after that. You can make an account later if you want your progress on another device.",
+		shortDescription:
+			'A free course that teaches German, French, Telugu and Odia from the first letter',
+		year: 2026,
+		technologies: ['TypeScript', 'React', 'Vite', 'PWA', 'Cloudflare Workers', 'D1'],
+		slug: 'souvenir'
+	},
+	{
 		name: 'cc-gui',
 		codeUrl: 'https://github.com/Arihant25/cc-gui',
 		deployedUrl: 'https://arihant25.github.io/cc-gui/',
