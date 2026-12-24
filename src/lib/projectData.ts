@@ -24,9 +24,9 @@ export const projects: Project[] = [
 			'/projects/souvenir/souvenir-6.png'
 		],
 		description:
-			"My parents are learning German and needed something to help them prepare for their B1 exam. I made them an app that follows the official word lists and the exam format. It picks the next lesson each day, so they only have to press one button.\n\nSouvenir is the version for everyone. It teaches German, French, Telugu and Odia from the first letter. You can learn several at once and switch between them on the first page. Each unit explains one piece of grammar in simple English. Words come back for review just before you would forget them. If you get something wrong, you can open the rule right there.\n\nIt opens on the first lesson without an account, and it works offline after that. You can make an account later if you want your progress on another device.",
+			"My parents are learning German and needed something to help them prepare for their B1 exam, so I made them an app for it. Souvenir is the public version. It starts from the alphabet, and I later added French, Telugu, Odia and Marathi to it.\n\nEach unit has a dialogue, some new words, and a grammar rule with exercises. It uses spaced repetition, so the words you get wrong come back sooner. You can tap any word in a dialogue to see what it means. German also has mock exams and a podcast. If you're learning more than one language, you can switch between them from the home page of the app. It has a modern look and a classic one that is made like a website from 2010.\n\nIt's a PWA, so it can be installed on a phone, and the lessons work offline. Progress is stored in the browser, and an account is only needed to use it on more than one device. There is also a coach that corrects your writing using AI, but you have to add your own free key from Google AI Studio or OpenRouter for that.",
 		shortDescription:
-			'A free course that teaches German, French, Telugu and Odia from the first letter',
+			'A web app for learning German, French, Telugu, Odia and Marathi',
 		year: 2026,
 		technologies: ['TypeScript', 'React', 'Vite', 'PWA', 'Cloudflare Workers', 'D1'],
 		slug: 'souvenir'
