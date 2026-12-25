@@ -14,7 +14,7 @@ export interface Project {
 export const projects: Project[] = [
 	{
 		name: 'Souvenir',
-		deployedUrl: 'https://souvenir.arihanttr.workers.dev',
+		deployedUrl: 'https://souvenirlang.com',
 		coverImage: '/projects/souvenir/souvenir-1.png',
 		screenshots: [
 			'/projects/souvenir/souvenir-2.png',
@@ -24,9 +24,9 @@ export const projects: Project[] = [
 			'/projects/souvenir/souvenir-6.png'
 		],
 		description:
-			"My parents are learning German and needed something to help them prepare for their B1 exam, so I made them an app for it. Souvenir is the public version. It starts from the alphabet, and I later added French, Telugu, Odia and Marathi to it.\n\nEach unit has a dialogue, some new words, and a grammar rule with exercises. It uses spaced repetition, so the words you get wrong come back sooner. You can tap any word in a dialogue to see what it means. German also has mock exams and a podcast. If you're learning more than one language, you can switch between them from the home page of the app. It has a modern look and a classic one that is made like a website from 2010.\n\nIt's a PWA, so it can be installed on a phone, and the lessons work offline. Progress is stored in the browser, and an account is only needed to use it on more than one device. There is also a coach that corrects your writing using AI, but you have to add your own free key from Google AI Studio or OpenRouter for that.",
+			"My parents are learning German and needed something to help them prepare for their B1 exam, so I made them an app for it. Souvenir is the public version. It starts from the alphabet and goes up to B2, and I later added French to it.\n\nEach unit has a dialogue, some new words, and a grammar rule with exercises. It uses spaced repetition, so the words you get wrong come back sooner. You can tap any word in a dialogue to see what it means. German also has mock exams and a podcast. If you don't know your level, there is a short test that tells you where to start. You can learn both languages at once and switch between them from the home page of the app. It has a modern look and a classic one that is made like a website from 2010.\n\nIt's a PWA, so it can be installed on a phone, and the lessons work offline. Progress is stored in the browser, and an account is only needed to use it on more than one device. There is also a coach that corrects your writing using AI, but you have to add your own free key from Google AI Studio or OpenRouter for that.",
 		shortDescription:
-			'A web app for learning German, French, Telugu, Odia and Marathi',
+			'A web app for learning German and French',
 		year: 2026,
 		technologies: ['TypeScript', 'React', 'Vite', 'PWA', 'Cloudflare Workers', 'D1'],
 		slug: 'souvenir'
