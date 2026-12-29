@@ -1,31 +1,43 @@
 import { browser } from '$app/environment';
 
-// Shared, preloaded audio elements so sounds play instantly anywhere on the site.
-const cache = new Map<string, HTMLAudioElement>();
+const TUDUM = '/audio/tudum.mp3';
+const FLIP = '/audio/flip.mp3';
 
-function get(src: string): HTMLAudioElement {
-	let audio = cache.get(src);
-	if (!audio) {
-		audio = new Audio(src);
-		audio.preload = 'auto';
-		cache.set(src, audio);
+// Shared sounds, downloaded in full so they play instantly anywhere on the site.
+const cache = new Map<string, { audio: HTMLAudioElement; loaded: Promise<void> }>();
+
+function get(src: string) {
+	let sound = cache.get(src);
+	if (!sound) {
+		const audio = new Audio();
+		const loaded = fetch(src)
+			.then((response) => response.blob())
+			.then((blob) => {
+				audio.src = URL.createObjectURL(blob);
+			})
+			.catch(() => {
+				audio.src = src;
+			});
+		sound = { audio, loaded };
+		cache.set(src, sound);
 	}
-	return audio;
+	return sound;
 }
 
 // Warm the cache (called from the root layout so the files are ready
 // before the user ever navigates to a page that plays them).
 export function preloadSounds() {
 	if (!browser) return;
-	get('/audio/tudum.mp3');
-	get('/audio/flip.mp3');
+	get(TUDUM);
+	get(FLIP);
 }
 
 // Resolves with the audio once it is really playing, or null if it can't play
 // (e.g. no user interaction yet).
 async function play(src: string, volume: number): Promise<HTMLAudioElement | null> {
 	if (!browser) return null;
-	const audio = get(src);
+	const { audio, loaded } = get(src);
+	await loaded;
 	audio.volume = volume;
 	audio.currentTime = 0;
 	try {
@@ -36,8 +48,10 @@ async function play(src: string, volume: number): Promise<HTMLAudioElement | nul
 	}
 }
 
-export const playTudum = () => play('/audio/tudum.mp3', 0.3);
-export const playFlip = () => play('/audio/flip.mp3', 1);
+export const playTudum = () => play(TUDUM, 0.3);
+/** Resolves once the tudum can play without a wait. */
+export const tudumLoaded = () => get(TUDUM).loaded;
+export const playFlip = () => play(FLIP, 1);
 
 let clickContext: AudioContext | undefined;
 let clickBuffer: AudioBuffer | undefined;

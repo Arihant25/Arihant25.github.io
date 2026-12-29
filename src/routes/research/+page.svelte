@@ -1,10 +1,15 @@
 <!-- filepath: /home/arihanttr/Git/Arihant25.github.io/src/routes/research/+page.svelte -->
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { preloadSounds } from '$lib/sounds';
 	import ResearchCard from '$lib/components/ResearchCard.svelte';
 	import { researchData } from '$lib/researchData';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+
+	// The posters open with a sound, so don't leave it until the browser is idle
+	onMount(preloadSounds);
 </script>
 
 <svelte:head>

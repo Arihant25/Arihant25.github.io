@@ -1,5 +1,5 @@
 import { goto } from '$app/navigation';
-import { playTudum } from '$lib/sounds';
+import { playTudum, tudumLoaded } from '$lib/sounds';
 import { hapticTudum } from '$lib/haptics';
 
 /*
@@ -14,6 +14,8 @@ const DUM = 410;
 const LOAD_PAGE = 540; // while the poster holds still, so a slow frame can't show
 const SWELL = 750;
 const REVEAL = 2050;
+/** How long to hold the intro for a sound that is still downloading */
+const SOUND_WAIT = 2000;
 const END = 2650;
 
 const STREAKS = 260;
@@ -194,7 +196,10 @@ export async function openPoster(slug: string, poster: HTMLElement) {
 	let frame = 0;
 	try {
 		// Do all the slow work first, so nothing holds the picture up once the sound starts
-		await image.decode().catch(() => {});
+		const [soundReady] = await Promise.all([
+			Promise.race([tudumLoaded().then(() => true), wait(SOUND_WAIT).then(() => false)]),
+			image.decode().catch(() => {})
+		]);
 		const draw = lightField(canvas, image, width);
 		const from = poster.getBoundingClientRect();
 		const dx = from.left + from.width / 2 - window.innerWidth / 2;
@@ -227,7 +232,7 @@ export async function openPoster(slug: string, poster: HTMLElement) {
 		document.body.append(overlay);
 		poster.style.visibility = 'hidden';
 
-		const audio = await Promise.race([playTudum(), wait(250).then(() => null)]);
+		const audio = soundReady ? await Promise.race([playTudum(), wait(250).then(() => null)]) : null;
 		hapticTudum();
 
 		// audio.currentTime moves in steps, so run on a smooth clock and correct it when it drifts
