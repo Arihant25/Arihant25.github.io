@@ -1,0 +1,298 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.920
+<v Host 1>Okay, quick quiz.
+
+00:00:01.920 --> 00:00:04.800
+<v Host 1>You've got a machine learning model running in production,
+
+00:00:04.800 --> 00:00:06.800
+<v Host 1>and you want it to use less electricity.
+
+00:00:07.340 --> 00:00:12.520
+<v Host 1>Somebody on your team says, let's rewrite the service in Rust. Good idea?
+
+00:00:12.520 --> 00:00:16.860
+<v Host 2>Oh, I've been in that meeting. I feel like the answer's supposed to be yes.
+
+00:00:17.320 --> 00:00:19.960
+<v Host 1>So did somebody measure it? They did.
+
+00:00:19.960 --> 00:00:24.200
+<v Host 1>The paper is called Measuring Host Language Overhead in ONNX Inference.
+
+00:00:24.200 --> 00:00:27.140
+<v Host 1>It's by Arihant Tripathy and Karthik Vaidhyanathan
+
+00:00:27.140 --> 00:00:31.980
+<v Host 1>from IIIT Hyderabad, and it was accepted at ISEC 2027.
+
+00:00:31.980 --> 00:00:34.440
+<v Host 2>Let's start with ONNX. What is it?
+
+00:00:34.440 --> 00:00:37.040
+<v Host 1>It's a common file format for trained models.
+
+00:00:37.040 --> 00:00:40.340
+<v Host 1>And there's an engine called ONNX Runtime that runs them.
+
+00:00:40.340 --> 00:00:41.740
+<v Host 1>The engine is written in C++,
+
+00:00:41.740 --> 00:00:45.200
+<v Host 1>but you can call it from pretty much any language you like.
+
+00:00:45.200 --> 00:00:47.980
+<v Host 2>So my Python code isn't really doing the math.
+
+00:00:48.380 --> 00:00:50.420
+<v Host 1>No, it's more like the waiter.
+
+00:00:50.420 --> 00:00:53.160
+<v Host 1>It takes the order to the kitchen and brings the food back.
+
+00:00:53.160 --> 00:00:55.700
+<v Host 1>The question is how much energy the waiter uses.
+
+00:00:55.700 --> 00:00:57.740
+<v Host 2>And everybody assumes that Python is a slow waiter.
+
+00:00:57.740 --> 00:01:00.560
+<v Host 1>Right, and there are well known studies that rank
+
+00:01:00.560 --> 00:01:03.640
+<v Host 1>languages by energy, where Python and Ruby do badly.
+
+00:01:03.640 --> 00:01:04.660
+<v Host 2>Right.
+
+00:01:04.660 --> 00:01:07.580
+<v Host 1>But in those studies, the language does all of the cooking too.
+
+00:01:07.580 --> 00:01:11.080
+<v Host 2>Ah. So those rankings might not apply here.
+
+00:01:11.080 --> 00:01:14.280
+<v Host 1>That's what they set out to check. They took seven languages.
+
+00:01:14.280 --> 00:01:19.720
+<v Host 1>C, C++, Rust, Java, C#, Python and Ruby.
+
+00:01:19.720 --> 00:01:24.920
+<v Host 1>Same engine, same six models, same machine, and they changed only the language.
+
+00:01:24.920 --> 00:01:29.620
+<v Host 1>Two thousand, one hundred and sixty runs, which took about twenty days.
+
+00:01:29.620 --> 00:01:29.920
+<v Host 2>Wow.
+
+00:01:29.740 --> 00:01:33.620
+<v Host 2>Twenty days of one computer just sitting there, running models.
+
+00:01:33.620 --> 00:01:37.500
+<v Host 1>With a fifteen second nap between runs, so that it could cool down.
+
+00:01:37.500 --> 00:01:40.100
+<v Host 2>Honestly, I'm jealous. So who won?
+
+00:01:40.100 --> 00:01:40.780
+<v Host 1>Nobody, really.
+
+00:01:40.780 --> 00:01:46.142
+<v Host 1>C was the reference, and across all of the tests, C++, Rust, C#,
+
+00:01:46.142 --> 00:01:51.000
+<v Host 1>Java and Python came out between three and six percent above it.
+
+00:01:51.000 --> 00:01:53.060
+<v Host 2>Hang on. Python was six percent off C?
+
+00:01:53.060 --> 00:01:55.180
+<v Host 1>On average, yes.
+
+00:01:55.180 --> 00:01:59.600
+<v Host 1>They tested whether each language was within ten percent of C on each model,
+
+00:01:59.600 --> 00:02:02.540
+<v Host 1>and twenty six of those thirty comparisons passed.
+
+00:02:02.540 --> 00:02:06.000
+<v Host 1>The other four were too close to call, with only five runs each.
+
+00:02:06.000 --> 00:02:08.780
+<v Host 2>So the big Rust rewrite saves you...
+
+00:02:08.780 --> 00:02:13.400
+<v Host 1>Compared to Python, on this setup? A couple of percent. Maybe.
+
+00:02:13.400 --> 00:02:15.260
+<v Host 2>That's going to ruin somebody's quarter.
+
+00:02:15.880 --> 00:02:19.460
+<v Host 2>Now, you listed seven languages, and I've only heard about six.
+
+00:02:19.460 --> 00:02:21.940
+<v Host 1>Yeah. So, Ruby.
+
+00:02:21.940 --> 00:02:23.160
+<v Host 2>Oh no.
+
+00:02:24.140 --> 00:02:28.060
+<v Host 1>On the image models, Ruby's fine. It's within ten percent, like everyone else.
+
+00:02:28.060 --> 00:02:30.720
+<v Host 1>But on GPT-2, which writes text,
+
+00:02:30.720 --> 00:02:34.360
+<v Host 1>it used three and a half times as much energy as C.
+
+00:02:34.360 --> 00:02:38.200
+<v Host 2>Three and a half times! What's it doing?
+
+00:02:38.700 --> 00:02:40.700
+<v Host 1>Think about how a text model works.
+
+00:02:40.700 --> 00:02:44.180
+<v Host 1>It writes one token, then it goes back and does it all again for the next one.
+
+00:02:44.180 --> 00:02:44.607
+<v Host 2>Mm-hmm.
+
+00:02:44.607 --> 00:02:48.540
+<v Host 1>In this test, every answer meant twenty separate trips to the engine.
+
+00:02:48.540 --> 00:02:50.400
+<v Host 1>An image model makes one.
+
+00:02:50.400 --> 00:02:52.500
+<v Host 2>So the waiter's running back and forth to the kitchen.
+
+00:02:52.500 --> 00:02:54.240
+<v Host 1>Twenty times.
+
+00:02:54.240 --> 00:02:58.000
+<v Host 1>And the authors' best guess is that Ruby pays more for every trip,
+
+00:02:58.000 --> 00:02:59.960
+<v Host 1>though they didn't test that directly.
+
+00:02:59.960 --> 00:03:02.120
+<v Host 1>They tried a second text model with a different design,
+
+00:03:02.120 --> 00:03:04.560
+<v Host 1>and got almost the same number.
+
+00:03:04.560 --> 00:03:07.960
+<v Host 2>Okay, but was it an old version of Ruby? Because somebody's going to say that.
+
+00:03:07.960 --> 00:03:09.520
+<v Host 1>Somebody would, so they checked.
+
+00:03:09.520 --> 00:03:12.300
+<v Host 1>The main results used three point zero, and then they ran
+
+00:03:12.300 --> 00:03:15.360
+<v Host 1>two newer versions with the fast compiler switched on.
+
+00:03:15.360 --> 00:03:20.460
+<v Host 1>On GPT-2, the penalty went from three and a half times to three and a quarter.
+
+00:03:20.460 --> 00:03:21.880
+<v Host 2>So it's not the version.
+
+00:03:21.880 --> 00:03:24.740
+<v Host 1>It's not the version. And one more odd case.
+
+00:03:24.740 --> 00:03:27.820
+<v Host 1>There's a model called ModernBERT, which only makes a single trip,
+
+00:03:27.820 --> 00:03:31.480
+<v Host 1>and Ruby still used almost twice the energy there.
+
+00:03:31.480 --> 00:03:33.400
+<v Host 1>That one hands back a very large result,
+
+00:03:33.400 --> 00:03:36.960
+<v Host 1>so it might be that carrying a lot of food costs Ruby too.
+
+00:03:36.960 --> 00:03:39.440
+<v Host 2>Did they look at anything besides energy?
+
+00:03:39.440 --> 00:03:41.420
+<v Host 1>Memory, and there the order changes.
+
+00:03:41.420 --> 00:03:45.540
+<v Host 1>Java and Ruby each needed about two hundred megabytes more than C.
+
+00:03:45.540 --> 00:03:48.340
+<v Host 1>Python only needed twenty seven.
+
+00:03:48.340 --> 00:03:49.520
+<v Host 2>And what about startup?
+
+00:03:49.520 --> 00:03:53.480
+<v Host 2>If I'm running something serverless, it's starting from nothing all the time.
+
+00:03:53.480 --> 00:03:55.320
+<v Host 1>Then more than half of the energy in that
+
+00:03:55.320 --> 00:03:58.440
+<v Host 1>first request goes to starting up, on average.
+
+00:03:58.440 --> 00:04:01.800
+<v Host 1>But for the simpler models, that's mostly the engine loading the model,
+
+00:04:01.800 --> 00:04:03.980
+<v Host 1>so it's about the same whatever language you're using.
+
+00:04:03.980 --> 00:04:06.040
+<v Host 2>Alright, where should I be skeptical?
+
+00:04:06.480 --> 00:04:11.160
+<v Host 1>It's one Intel processor, running on a single thread, with no graphics card.
+
+00:04:11.160 --> 00:04:15.000
+<v Host 1>And the text models always wrote exactly twenty tokens,
+
+00:04:15.000 --> 00:04:19.200
+<v Host 1>so they didn't test how the Ruby penalty changes with longer answers.
+
+00:04:19.200 --> 00:04:20.660
+<v Host 2>And five runs of each.
+
+00:04:20.660 --> 00:04:22.240
+<v Host 1>Five runs of each, yeah.
+
+00:04:22.240 --> 00:04:24.660
+<v Host 1>They say themselves that it's a small number,
+
+00:04:24.660 --> 00:04:27.720
+<v Host 1>and that's why a few of the comparisons came out undecided.
+
+00:04:27.720 --> 00:04:31.540
+<v Host 2>So back to that meeting. Somebody wants to rewrite it in Rust.
+
+00:04:31.540 --> 00:04:33.780
+<v Host 1>Ask them what the service does.
+
+00:04:33.780 --> 00:04:36.827
+<v Host 1>If it's Ruby and it generates text, then yes,
+
+00:04:36.827 --> 00:04:39.307
+<v Host 1>the language really is costing you.
+
+00:04:39.307 --> 00:04:43.860
+<v Host 1>If it's any of the other six, choose the one that your team likes working in.
+
+00:04:43.860 --> 00:04:45.780
+<v Host 2>That's a much shorter meeting.
+
+00:04:46.220 --> 00:04:46.620
+<v Host 1>You're welcome.
+
+00:04:46.620 --> 00:04:50.780
+<v Host 1>The paper is Measuring Host Language Overhead in ONNX Inference,
+
+00:04:50.780 --> 00:04:53.800
+<v Host 1>and the code and the raw measurements are public.

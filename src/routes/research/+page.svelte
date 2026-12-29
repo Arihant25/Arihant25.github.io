@@ -30,7 +30,7 @@
 	</h1>
 
 	<div
-		class="mb-12 grid grid-cols-1 items-stretch gap-8 sm:grid-cols-2 sm:gap-12 md:gap-16 lg:grid-cols-3 xl:grid-cols-4"
+		class="mb-12 grid w-full max-w-sm grid-cols-1 items-stretch gap-8 sm:max-w-none sm:grid-cols-2 sm:gap-12 md:gap-16 lg:grid-cols-3 xl:grid-cols-4"
 	>
 		{#each researchData as paper}
 			<ResearchCard {paper} />

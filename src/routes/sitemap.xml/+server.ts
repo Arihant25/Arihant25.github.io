@@ -37,7 +37,7 @@ export const GET: RequestHandler = () => {
         urlEntry(`/music/${r.slug}`, '0.6', 'yearly', `${r.year}-01-01`)
     );
 
-    const researchEntries = researchData.map((p) =>
+    const researchEntries = researchData.filter((p) => !p.comingSoon).map((p) =>
         urlEntry(`/research/${p.slug}`, '0.8', 'monthly', `${p.year}-01-01`)
     );
 

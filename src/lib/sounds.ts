@@ -21,14 +21,19 @@ export function preloadSounds() {
 	get('/audio/flip.mp3');
 }
 
-function play(src: string, volume: number) {
-	if (!browser) return;
+// Resolves with the audio once it is really playing, or null if it can't play
+// (e.g. no user interaction yet).
+async function play(src: string, volume: number): Promise<HTMLAudioElement | null> {
+	if (!browser) return null;
 	const audio = get(src);
 	audio.volume = volume;
 	audio.currentTime = 0;
-	audio.play().catch(() => {
-		// Ignore errors if audio can't play (e.g. no user interaction yet)
-	});
+	try {
+		await audio.play();
+		return audio;
+	} catch {
+		return null;
+	}
 }
 
 export const playTudum = () => play('/audio/tudum.mp3', 0.3);

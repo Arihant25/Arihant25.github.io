@@ -6,24 +6,40 @@
 	let { data }: { data: PageData } = $props();
 	const { project } = data;
 
-	let selectedScreenshot: string | null = $state(null);
+	// Everything the viewer steps through, without showing a cover that is also a screenshot twice
+	const images = [
+		...new Set([project.coverImage, ...(project.screenshots ?? [])].filter((src) => !!src))
+	] as string[];
+	let selected: number | null = $state(null);
+	// Width divided by height of each screenshot, known once it loads
+	let ratios: Record<number, number> = $state({});
+	const landscapes = $derived(Object.values(ratios).filter((r) => r > 1 && r <= 2.5).length);
 	let loadingStates: Record<number, boolean> = $state({});
 
-	function openFullscreen(imageUrl: string) {
-		selectedScreenshot = imageUrl;
+	function closeFullscreen() {
+		selected = null;
 	}
 
-	function closeFullscreen() {
-		selectedScreenshot = null;
+	function open(src: string) {
+		selected = images.indexOf(src);
+	}
+
+	function step(by: number) {
+		if (selected === null) return;
+		selected = (selected + by + images.length) % images.length;
 	}
 
 	function handleKeydown(event: KeyboardEvent) {
-		if (event.key === 'Escape' && selectedScreenshot) {
-			closeFullscreen();
-		}
+		if (selected === null) return;
+		if (event.key === 'Escape') closeFullscreen();
+		else if (event.key === 'ArrowLeft') step(-1);
+		else if (event.key === 'ArrowRight') step(1);
+		else return;
+		event.preventDefault();
 	}
 
-	function handleImageLoad(index: number) {
+	function handleImageLoad(index: number, image: HTMLImageElement) {
+		ratios[index] = image.naturalWidth / image.naturalHeight;
 		loadingStates[index] = false;
 	}
 
@@ -72,6 +88,8 @@
 	<meta name="twitter:image" content="https://arihant25.github.io{project.coverImage}" />
 	{@html `<script type="application/ld+json">${JSON.stringify(softwareSchema)}</script>`}
 </svelte:head>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <div>
 	<!-- Back Navigation -->
@@ -184,8 +202,8 @@
 				<div class="order-first lg:order-last">
 					<div
 						class="cursor-pointer overflow-hidden rounded-2xl shadow-2xl"
-						onclick={() => openFullscreen(optimized(project.coverImage))}
-						onkeydown={(e) => e.key === 'Enter' && openFullscreen(optimized(project.coverImage))}
+						onclick={() => open(project.coverImage)}
+						onkeydown={(e) => e.key === 'Enter' && open(project.coverImage)}
 						role="button"
 						tabindex="0"
 						aria-label="View {project.name} cover image in fullscreen"
@@ -193,7 +211,7 @@
 						<img
 							src={optimized(project.coverImage)}
 							alt={project.name}
-							class="h-auto w-full object-cover"
+							class="max-h-[70svh] w-full object-contain"
 							fetchpriority="high"
 						/>
 					</div>
@@ -219,12 +237,15 @@
 		{#if project.screenshots && project.screenshots.length > 0}
 			<div class="mb-16">
 				<h2 class="mb-8 text-3xl font-bold">Screenshots</h2>
-				<div class="grid grid-cols-1 items-start gap-8 md:grid-cols-2">
+				<div class="flex flex-wrap items-center justify-center gap-6 md:gap-8">
 					{#each project.screenshots as screenshot, index}
 						<div
-							class="group relative inline-block w-fit cursor-pointer justify-self-center overflow-hidden rounded-xl shadow-lg transition-transform duration-300 hover:scale-105"
-							onclick={() => openFullscreen(optimized(screenshot))}
-							onkeydown={(e) => e.key === 'Enter' && openFullscreen(optimized(screenshot))}
+							class="shot relative cursor-pointer overflow-hidden rounded-xl shadow-lg transition-transform duration-300 hover:scale-[1.02]"
+							class:strip={ratios[index] > 2.5}
+							class:paired={landscapes > 1 && ratios[index] > 1 && ratios[index] <= 2.5}
+							style:--ratio={ratios[index]}
+							onclick={() => open(screenshot)}
+							onkeydown={(e) => e.key === 'Enter' && open(screenshot)}
 							role="button"
 							tabindex="0"
 							aria-label="View screenshot {index + 1} of {project.name} in fullscreen"
@@ -243,13 +264,13 @@
 							<!-- Actual image -->
 							<img
 								src={optimized(screenshot)}
-								alt={`Screenshot ${index + 1} of {project.name}`}
-								class="block h-auto transition-transform duration-300 group-hover:scale-110"
+								alt="Screenshot {index + 1} of {project.name}"
+								class="block h-full w-full"
 								class:opacity-0={loadingStates[index]}
 								class:opacity-100={!loadingStates[index]}
 								loading="lazy"
 								decoding="async"
-								onload={() => handleImageLoad(index)}
+								onload={(e) => handleImageLoad(index, e.currentTarget as HTMLImageElement)}
 								onerror={() => handleImageError(index)}
 							/>
 						</div>
@@ -259,21 +280,42 @@
 		{/if}
 
 		<!-- Fullscreen Image Modal -->
-		{#if selectedScreenshot}
+		{#if selected !== null}
 			<div
 				class="bg-opacity-75 fixed inset-0 z-50 flex items-center justify-center bg-black"
 				onclick={closeFullscreen}
-				onkeydown={handleKeydown}
+				onkeydown={() => {}}
 				role="dialog"
 				aria-modal="true"
 				tabindex="-1"
 			>
 				<img
-					src={selectedScreenshot}
-					alt="Fullscreen Screenshot"
-					class="max-h-screen max-w-screen object-contain p-4"
-					loading="lazy"
+					src={optimized(images[selected])}
+					alt="{project.name}, image {selected + 1} of {images.length}"
+					class="object-contain"
 				/>
+				{#if images.length > 1}
+					<button
+						onclick={(e) => {
+							e.stopPropagation();
+							step(-1);
+						}}
+						class="viewer-arrow left-3 md:left-6"
+						aria-label="Previous image"
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+					</button>
+					<button
+						onclick={(e) => {
+							e.stopPropagation();
+							step(1);
+						}}
+						class="viewer-arrow right-3 md:right-6"
+						aria-label="Next image"
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+					</button>
+				{/if}
 				<button
 					onclick={(e) => {
 						e.stopPropagation();
@@ -296,6 +338,65 @@
 		max-width: 90vw; /* Adjust as needed */
 	}
 
+	/* Whole screenshots always fit on screen, so phone ones sit side by side */
+	.shot {
+		--fit: calc(var(--ratio, 1.6) * min(70svh, 40rem));
+		width: min(100%, var(--fit), 56rem);
+		aspect-ratio: var(--ratio, 1.6);
+	}
+
+	/* Very wide, thin ones need the full width to be readable */
+	.shot.strip {
+		width: 100%;
+		border-radius: 0.5rem;
+	}
+
+	/* Two or more landscape ones go two to a row */
+	@media (min-width: 768px) {
+		.shot.paired {
+			width: min(calc(50% - 1rem), var(--fit));
+		}
+	}
+
+	.viewer-arrow {
+		position: absolute;
+		top: 50%;
+		display: grid;
+		width: 3rem;
+		height: 3rem;
+		place-items: center;
+		transform: translateY(-50%);
+		border-radius: 50%;
+		background: rgba(30, 30, 30, 0.75);
+		color: #fff;
+		cursor: pointer;
+		transition: background 0.2s;
+	}
+
+	/* On phones the picture fills the width, so the arrows go below it */
+	@media (max-width: 767px) {
+		.viewer-arrow {
+			top: auto;
+			bottom: 1.5rem;
+			transform: none;
+		}
+	}
+
+	.viewer-arrow:hover,
+	.viewer-arrow:focus-visible {
+		background: #ff5722;
+	}
+
+	.viewer-arrow svg {
+		width: 1.5rem;
+		height: 1.5rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
 	/* Loading placeholder styles */
 	.loading-placeholder {
 		position: absolute;
@@ -303,7 +404,6 @@
 		left: 0;
 		right: 0;
 		bottom: 0;
-		min-height: 200px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
