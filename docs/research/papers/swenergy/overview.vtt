@@ -1,0 +1,817 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.220
+The success stories of autonomous AI agents
+
+00:00:03.220 --> 00:00:08.600
+in software engineering are, they're huge. They really are.
+
+00:00:08.600 --> 00:00:11.840
+We're talking about systems that can autonomously resolve
+
+00:00:11.840 --> 00:00:16.880
+real-world GitHub issues on industry standard benchmarks.
+
+00:00:16.880 --> 00:00:19.800
+It sounds like a revolution. It absolutely is.
+
+00:00:19.800 --> 00:00:23.180
+But, you know, that performance comes at a massive cost. Right.
+
+00:00:23.180 --> 00:00:27.440
+Historically, these successful agents, they rely on enormous proprietary
+
+00:00:27.440 --> 00:00:31.760
+large language models, LLMs, living in these big cloud data centers.
+
+00:00:31.760 --> 00:00:35.300
+Which creates a huge environmental footprint and basically makes local
+
+00:00:35.300 --> 00:00:40.020
+deployment or, you know, true democratization a non-starter for most people.
+
+00:00:40.020 --> 00:00:40.980
+A total non-starter.
+
+00:00:40.980 --> 00:00:43.540
+And that's where the hope of sustainability enters the picture,
+
+00:00:43.540 --> 00:00:45.780
+bringing with it the small language model or SLM.
+
+00:00:45.780 --> 00:00:49.220
+These are open-weight models, usually 4 billion parameters or less,
+
+00:00:49.220 --> 00:00:51.460
+designed to run on consumer grade hardware.
+
+00:00:51.460 --> 00:00:53.740
+They promise a greener, more accessible path.
+
+00:00:53.740 --> 00:00:57.700
+But the question we have to ask is, can these smaller,
+
+00:00:57.700 --> 00:01:01.180
+less powerful models actually handle the complex multi-step
+
+00:01:01.180 --> 00:01:06.520
+reasoning required in an autonomous agentic framework? That is the core tension.
+
+00:01:06.520 --> 00:01:09.980
+So today we're doing a deep dive into the SWEnergy empirical study,
+
+00:01:09.980 --> 00:01:13.840
+which finally puts this green dream to the test. What's the mission here?
+
+00:01:13.840 --> 00:01:17.620
+Our mission is to investigate the performance, the energy efficiency,
+
+00:01:17.620 --> 00:01:22.320
+and the total resource consumption of four of the leading agentic
+
+00:01:22.320 --> 00:01:25.800
+frameworks when you specifically constrain them to using SLMs.
+
+00:01:25.800 --> 00:01:27.860
+And this wasn't just some hypothetical simulation.
+
+00:01:27.860 --> 00:01:32.160
+This was a highly controlled, fixed evaluation. Very controlled.
+
+00:01:32.160 --> 00:01:34.720
+They ran everything locally on standardized hardware,
+
+00:01:34.720 --> 00:01:41.260
+an Intel Xeon CPU, 32 gigs of RAM, and an NVIDIA RTX A2000 GPU.
+
+00:01:41.260 --> 00:01:45.240
+So they were trying to replicate a powerful local developer's machine. Exactly.
+
+00:01:45.240 --> 00:01:48.960
+And they chose two top-ranking open-weight SLMs that fit the criteria
+
+00:01:48.960 --> 00:01:54.280
+under 4 billion parameters, Gemma 3 4B and Qwen 3 1.7B Instruct.
+
+00:01:54.280 --> 00:01:55.980
+And the test, the actual work they had to do.
+
+00:01:55.980 --> 00:01:59.440
+That was the SWE-bench Verified Mini, a highly representative
+
+00:01:59.440 --> 00:02:03.680
+subset of 50 real software bugs taken directly from GitHub issues.
+
+00:02:03.680 --> 00:02:05.780
+This whole setup isolates the variable.
+
+00:02:05.780 --> 00:02:08.620
+What happens when you swap the huge brain for a small one?
+
+00:02:08.620 --> 00:02:11.420
+Okay, so let's unpack this and meet the contestants.
+
+00:02:11.420 --> 00:02:14.700
+Because the framework, the architecture surrounding the SLM,
+
+00:02:14.700 --> 00:02:18.180
+is really what drives the entire system's behavior. Yes.
+
+00:02:18.180 --> 00:02:22.020
+The researchers tested four different philosophies for automated bug fixing.
+
+00:02:22.020 --> 00:02:23.720
+And you can really think of these four as
+
+00:02:23.720 --> 00:02:28.540
+having very different approaches to management. So first up is SWE-agent.
+
+00:02:28.540 --> 00:02:31.800
+Yeah, SWE-agent is kind of the veteran planner.
+
+00:02:31.800 --> 00:02:35.320
+It uses a highly specialized agent-computer interface,
+
+00:02:35.320 --> 00:02:39.960
+or ACI, and it relies on that classic React-style prompting.
+
+00:02:39.960 --> 00:02:41.860
+That thought-action-observation loop.
+
+00:02:41.860 --> 00:02:45.440
+That's the one, that constant loop of thinking, taking an action,
+
+00:02:45.440 --> 00:02:48.000
+and then observing the result before the next step.
+
+00:02:48.000 --> 00:02:50.540
+Okay, then you have OpenHands. This one's the generalist. Right.
+
+00:02:50.540 --> 00:02:53.440
+A much broader framework. It has a wider action space.
+
+00:02:53.440 --> 00:02:57.140
+It supports sandbox, Docker execution, and it just allows
+
+00:02:57.140 --> 00:03:00.320
+the model more freedom to run diverse shell commands.
+
+00:03:00.320 --> 00:03:03.920
+So it's less structured than SWE-agent. And contestant number three.
+
+00:03:03.920 --> 00:03:08.160
+That would be AutoCodeRover. This one is the rigid checklist manager.
+
+00:03:08.160 --> 00:03:09.700
+A checklist manager. Okay.
+
+00:03:09.700 --> 00:03:15.440
+It forces the resolution process into three sequential non-negotiable phases.
+
+00:03:15.440 --> 00:03:20.220
+Fault localization, then context retrieval, and finally patch generation.
+
+00:03:20.220 --> 00:03:25.340
+Its whole design goal is efficiency, trying to minimize unnecessary LLM calls.
+
+00:03:25.340 --> 00:03:30.400
+And the last one is mini-SWE-agent, the minimalist. Exactly.
+
+00:03:30.400 --> 00:03:32.800
+A stripped-down variant of SWE-agent.
+
+00:03:32.800 --> 00:03:36.280
+It relies almost entirely on the model's raw internal reasoning,
+
+00:03:36.280 --> 00:03:38.820
+and it accesses the environment through just a
+
+00:03:38.820 --> 00:03:41.740
+single bash access point in a sandboxed container.
+
+00:03:41.740 --> 00:03:45.260
+It's basically seeing if the smallest possible wrapper can succeed.
+
+00:03:45.260 --> 00:03:47.760
+So four very different approaches. Very different.
+
+00:03:47.760 --> 00:03:50.200
+And now for the central, really shocking
+
+00:03:50.200 --> 00:03:52.900
+finding that gets to that question of efficacy. Okay.
+
+00:03:52.900 --> 00:03:56.160
+When these frameworks were paired with the SLMs, task resolution rates
+
+00:03:56.160 --> 00:04:00.980
+were not just low, they were near zero across the entire evaluation. Wait, zero.
+
+00:04:00.980 --> 00:04:03.600
+We're talking about sophisticated systems built on cutting edge research.
+
+00:04:03.600 --> 00:04:07.620
+And three out of the four frameworks achieved a brutal 0% resolution rate.
+
+00:04:07.620 --> 00:04:11.920
+A flat zero. SWE-agent, OpenHands, and mini-SWE-agent.
+
+00:04:11.920 --> 00:04:15.440
+They resolved exactly zero bugs out of 50 across all their runs.
+
+00:04:15.440 --> 00:04:16.280
+Who was the exception?
+
+00:04:16.280 --> 00:04:20.940
+The only exception was AutoCodeRover, and only when paired with the tiny Qwen
+
+00:04:20.940 --> 00:04:26.900
+1.7B model, it achieved a minimal 4% success rate, just two tasks out of 50.
+
+00:04:26.900 --> 00:04:27.580
+Wow.
+
+00:04:27.580 --> 00:04:30.040
+So this immediately confirms that the SLM's limited
+
+00:04:30.040 --> 00:04:32.360
+reasoning is the ultimate bottleneck for success.
+
+00:04:32.360 --> 00:04:35.940
+They simply aren't smart enough yet for this level of task complexity.
+
+00:04:35.940 --> 00:04:38.340
+But the real story isn't just the failure.
+
+00:04:38.340 --> 00:04:41.480
+It's the astonishingly different cost of that failure.
+
+00:04:41.480 --> 00:04:44.880
+This is where we hit what you're calling the energy paradox. That's it.
+
+00:04:44.880 --> 00:04:47.740
+How is it possible that systems that both failed
+
+00:04:47.740 --> 00:04:51.420
+completely had such wildly different energy footprints?
+
+00:04:51.420 --> 00:04:54.900
+That term, the energy paradox, is incredibly apt.
+
+00:04:54.900 --> 00:04:59.020
+We saw a staggering 9.4x difference in mean energy consumption
+
+00:04:59.020 --> 00:05:02.600
+between the most and least energy-intensive failed runs.
+
+00:05:02.600 --> 00:05:04.020
+Okay, let's put some numbers on that.
+
+00:05:04.020 --> 00:05:07.440
+So the most energy-intensive setup was AutoCodeRover running with Gemma.
+
+00:05:07.440 --> 00:05:12.820
+That configuration consumed a mean of 216.21 kilojoules per run.
+
+00:05:12.820 --> 00:05:16.840
+And that's after you removed the machine's idle power draw. Critically, yes.
+
+00:05:16.840 --> 00:05:18.920
+This is the energy specifically burned by the
+
+00:05:18.920 --> 00:05:21.260
+agent trying and failing to solve the problem.
+
+00:05:21.260 --> 00:05:23.660
+And on the flip side, the most efficient failure.
+
+00:05:23.660 --> 00:05:27.160
+That was OpenHands, also failing completely with Gemma.
+
+00:05:27.160 --> 00:05:32.900
+It was the least energy intensive, consuming just 23.05 kilojoules on average.
+
+00:05:32.900 --> 00:05:35.260
+So AutoCodeRover burned more than nine times
+
+00:05:35.260 --> 00:05:40.900
+the energy to achieve the exact same result. Zero success. Precisely.
+
+00:05:40.900 --> 00:05:43.620
+The study demonstrated that current agentic frameworks,
+
+00:05:43.620 --> 00:05:47.120
+when you pair them with weak models, simply burn significant energy
+
+00:05:47.120 --> 00:05:50.200
+in what the researchers termed unproductive reasoning loops.
+
+00:05:50.200 --> 00:05:54.080
+So you're forced into this terrible trade-off. A terrible trade-off.
+
+00:05:54.080 --> 00:05:56.920
+High-cost, minimal success with AutoCodeRover,
+
+00:05:56.920 --> 00:05:59.460
+or low-cost, complete failure with the others.
+
+00:05:59.460 --> 00:06:02.480
+It really shows that the framework's design is the bottleneck
+
+00:06:02.480 --> 00:06:05.340
+for efficiency, maybe even more than the model itself.
+
+00:06:05.340 --> 00:06:08.840
+So why did AutoCodeRover, the rigid checklist manager,
+
+00:06:08.840 --> 00:06:11.040
+burn so much more fuel than the others?
+
+00:06:11.040 --> 00:06:14.200
+This brings us to the second big question from the research, right?
+
+00:06:14.200 --> 00:06:17.620
+What architectural choices account for this massive variance?
+
+00:06:17.620 --> 00:06:20.560
+The fundamental root cause is that the framework architecture
+
+00:06:20.560 --> 00:06:23.680
+dictates the duration of the run and the volume of the interaction.
+
+00:06:23.680 --> 00:06:26.680
+And those two metrics are the primary drivers of consumption.
+
+00:06:26.680 --> 00:06:29.220
+The data makes the correlations crystal clear.
+
+00:06:29.220 --> 00:06:33.040
+If we look at the hard numbers, total energy usage is strongly correlated with
+
+00:06:33.040 --> 00:06:37.740
+wall clock duration, the time it takes to complete, with an R value of 0.89.
+
+00:06:37.740 --> 00:06:39.500
+Which is very high. Yeah.
+
+00:06:39.500 --> 00:06:42.520
+And critically, it's also very strongly correlated with
+
+00:06:42.520 --> 00:06:48.140
+the total number of output tokens generated by the model. That's an R of 0.88.
+
+00:06:48.140 --> 00:06:53.180
+So what this tells you is that cost isn't really driven by how big the model is.
+
+00:06:53.180 --> 00:06:55.920
+Things like VRAM showed near-zero correlation.
+
+00:06:55.920 --> 00:06:58.140
+The energy cost is all about time spent
+
+00:06:58.140 --> 00:07:01.360
+in the loop and how much the model talks. It's chattiness.
+
+00:07:01.360 --> 00:07:04.100
+Exactly, how chatty it is. That's a powerful insight.
+
+00:07:04.100 --> 00:07:07.940
+The framework design determines how long the system talks to itself.
+
+00:07:07.940 --> 00:07:11.680
+And the failure analysis is particularly brilliant here because it
+
+00:07:11.680 --> 00:07:14.840
+explains how the architectures caused the SLMs to fail differently.
+
+00:07:14.840 --> 00:07:18.380
+Let's start with the highly interactive React-style agents.
+
+00:07:18.380 --> 00:07:24.360
+So SWE-agent and mini-SWE-agent. Their design is inherently chatty. Right.
+
+00:07:24.360 --> 00:07:28.340
+They were overwhelmingly dominated by the failure signature of step repetition.
+
+00:07:28.340 --> 00:07:32.180
+So they were just running in place, doing the same thing over and over. Exactly.
+
+00:07:32.180 --> 00:07:35.120
+Like someone pacing back and forth, talking themselves in circles.
+
+00:07:35.120 --> 00:07:38.320
+Because they're generating so much token output in their constant
+
+00:07:38.320 --> 00:07:42.980
+thought-action-observation loops, they rapidly overwhelm the context window.
+
+00:07:42.980 --> 00:07:46.100
+Even at 32,000 tokens. It was pretty big. Even then.
+
+00:07:46.100 --> 00:07:51.240
+That high token output directly causes frequent context loss failures.
+
+00:07:51.240 --> 00:07:53.760
+The model literally talked itself right out
+
+00:07:53.760 --> 00:07:55.680
+of the ability to remember what it was doing.
+
+00:07:55.680 --> 00:07:58.380
+So they crash because they run out of internal memory,
+
+00:07:58.380 --> 00:07:59.900
+overloaded by their own output. Yeah.
+
+00:07:59.900 --> 00:08:01.900
+That's a fundamentally different failure
+
+00:08:01.900 --> 00:08:04.680
+than what happened with the rigid framework. Totally different.
+
+00:08:04.680 --> 00:08:06.660
+Now, you compare that to AutoCodeRover,
+
+00:08:06.660 --> 00:08:09.320
+the deliberative framework, with its sequential pipeline.
+
+00:08:09.320 --> 00:08:12.880
+It failed a lot, yes, only 4% success,
+
+00:08:12.880 --> 00:08:16.880
+but its failure profile was more balanced. What kind of failures?
+
+00:08:16.880 --> 00:08:19.540
+Things like failing to follow task requirements.
+
+00:08:19.540 --> 00:08:22.220
+For this system, the common timeout failure,
+
+00:08:22.220 --> 00:08:25.940
+which is a major energy consumer, was not the primary cause of failure.
+
+00:08:25.940 --> 00:08:27.990
+It was a secondary consequence.
+
+00:08:27.990 --> 00:08:31.420
+The SLM couldn't solve the problem, and the rigid framework just
+
+00:08:31.420 --> 00:08:34.540
+kept running the clock, repeatedly trying to fulfill the next
+
+00:08:34.540 --> 00:08:38.160
+step in its checklist until the job timed out 27 minutes later.
+
+00:08:38.160 --> 00:08:42.340
+This synthesizes the core mismatch for developers beautifully.
+
+00:08:42.340 --> 00:08:45.720
+Current frameworks are built as passive orchestrators.
+
+00:08:45.720 --> 00:08:49.640
+They just assume the model is a genius that knows how to use the tools.
+
+00:08:49.640 --> 00:08:51.440
+That is the essential lesson.
+
+00:08:51.440 --> 00:08:55.880
+These systems were designed for huge LLMs with vast reasoning capacity.
+
+00:08:55.880 --> 00:08:59.300
+When you swap in a model that struggles to maintain context
+
+00:08:59.300 --> 00:09:02.940
+and is prone to repetition, the framework doesn't adapt.
+
+00:09:02.940 --> 00:09:04.080
+It just keeps executing.
+
+00:09:04.080 --> 00:09:07.680
+It just executes the model's weak output until it runs out of time or space.
+
+00:09:07.680 --> 00:09:11.280
+It lacks the intelligence to manage the SLM's limitations.
+
+00:09:11.280 --> 00:09:15.400
+So this brings us to lesson one, wasted energy on unproductive loops.
+
+00:09:15.400 --> 00:09:19.520
+Why was AutoCodeRover specifically the highest resource consumer?
+
+00:09:19.520 --> 00:09:22.860
+Because it lacked what we can call SLM-aware safeguards.
+
+00:09:22.860 --> 00:09:24.980
+Think about that rigid, multi-phase design.
+
+00:09:24.980 --> 00:09:28.740
+When the SLM in the patch generation phase failed to provide
+
+00:09:28.740 --> 00:09:31.480
+a valid test script or a correct code snippet,
+
+00:09:31.480 --> 00:09:35.280
+the framework was unable to recognize that the output was garbage.
+
+00:09:35.280 --> 00:09:37.920
+So it just kept trying the same bad input. Repeatedly.
+
+00:09:37.920 --> 00:09:41.320
+The SLM would submit the same failing input for execution.
+
+00:09:41.320 --> 00:09:45.000
+And the framework, designed for a smarter model, just kept running the
+
+00:09:45.000 --> 00:09:50.220
+simulation or executing the malformed call, burning 216 kilojoules and nearly
+
+00:09:50.220 --> 00:09:54.980
+half an hour in a futile repetitive loop until the system hit its hard stop.
+
+00:09:54.980 --> 00:09:59.540
+That is so critical for practitioners considering total cost of ownership, TCO.
+
+00:09:59.540 --> 00:10:02.880
+It might seem cheaper to run locally because you don't pay API costs.
+
+00:10:02.880 --> 00:10:05.580
+But that local execution incurs enormous time
+
+00:10:05.580 --> 00:10:08.660
+and energy costs due to these inefficient loops.
+
+00:10:08.660 --> 00:10:11.560
+Practitioners have to consider the mean run times.
+
+00:10:11.560 --> 00:10:15.420
+AutoCodeRover's runs averaged between 24 and 27 minutes,
+
+00:10:15.420 --> 00:10:17.760
+often running for the full allotted time.
+
+00:10:17.760 --> 00:10:21.020
+That's an unacceptable time cost for a 4% success rate.
+
+00:10:21.020 --> 00:10:23.380
+And the study delivered a crucial lesson, too.
+
+00:10:23.380 --> 00:10:25.420
+Low energy is not always efficiency.
+
+00:10:25.420 --> 00:10:28.660
+You mentioned mini-SWE-agent had a lower energy profile,
+
+00:10:28.660 --> 00:10:32.260
+but that masked some critical functional failures. Indeed.
+
+00:10:32.260 --> 00:10:35.800
+Mini-SWE-agent was energy efficient only because it failed quickly.
+
+00:10:35.800 --> 00:10:37.880
+It failed fast. It failed fast.
+
+00:10:37.880 --> 00:10:42.260
+Many runs just terminated prematurely because the model's context management
+
+00:10:42.260 --> 00:10:46.400
+collapsed, hitting the token limit before any substantive work even began.
+
+00:10:46.400 --> 00:10:49.240
+So they were just bad at their job quickly. Exactly.
+
+00:10:49.240 --> 00:10:53.980
+And even worse, the analysis uncovered the terrifying issue of false positives.
+
+00:10:53.980 --> 00:10:55.640
+Okay, what's a false positive here?
+
+00:10:55.640 --> 00:10:59.040
+These are cases where the framework reported a task as
+
+00:10:59.040 --> 00:11:01.720
+successfully completed, the green light came on,
+
+00:11:01.720 --> 00:11:05.920
+even though the patch generated was destructive or syntactically invalid.
+
+00:11:05.920 --> 00:11:06.560
+Give me an example.
+
+00:11:06.560 --> 00:11:12.800
+For example, replacing a 2,000-line file with a single malformed line of code,
+
+00:11:12.800 --> 00:11:16.920
+low energy numbers can conceal these catastrophic functional failures,
+
+00:11:16.920 --> 00:11:19.680
+which a developer would only catch later on.
+
+00:11:19.680 --> 00:11:21.580
+That is the single greatest caution for
+
+00:11:21.580 --> 00:11:24.680
+developers using SLMs in agentic systems.
+
+00:11:24.680 --> 00:11:27.520
+If I'm moving forward with a production system today,
+
+00:11:27.520 --> 00:11:31.520
+what's the mandatory practical guidance? The first caution stands.
+
+00:11:31.520 --> 00:11:34.320
+Plug-and-play substitution of a powerful LLM
+
+00:11:34.320 --> 00:11:37.720
+with an SLM is highly counterproductive. It doesn't save you money.
+
+00:11:37.720 --> 00:11:41.700
+It wastes your time and local energy. The architecture has to change.
+
+00:11:41.700 --> 00:11:45.280
+And given the sheer frequency of those destructive false positives
+
+00:11:45.280 --> 00:11:48.520
+you highlighted, what's the single most important safeguard?
+
+00:11:48.520 --> 00:11:51.500
+Rigorous external verification is absolutely critical.
+
+00:11:51.500 --> 00:11:55.880
+You cannot rely on the agent's internal or self-reported success mechanism.
+
+00:11:55.880 --> 00:12:01.970
+All SLM-driven systems must employ an independent, rigorous verification layer,
+
+00:12:01.970 --> 00:12:07.740
+think CI-based build and test validation before accepting any generated patches.
+
+00:12:07.740 --> 00:12:10.360
+You have to force the framework to prove the work is
+
+00:12:10.360 --> 00:12:14.200
+not just syntactically correct, but functionally sound. You have to.
+
+00:12:14.200 --> 00:12:17.820
+So, the central message here is that the future of democratized AI
+
+00:12:17.820 --> 00:12:21.588
+relies not just on model compression, but on intelligence scaffolding.
+
+00:12:21.588 --> 00:12:25.060
+Future agentic frameworks must treat the SLM's limitations,
+
+00:12:25.060 --> 00:12:27.440
+its poor context retention,
+
+00:12:27.440 --> 00:12:30.700
+its tendency toward repetition as a core design constraint.
+
+00:12:30.700 --> 00:12:33.040
+They need to move beyond being passive tool users.
+
+00:12:33.040 --> 00:12:37.360
+The framework needs to become the active guide and, frankly, the babysitter.
+
+00:12:37.360 --> 00:12:40.020
+The study actually lays out three pathways for future
+
+00:12:40.020 --> 00:12:43.380
+research to design this new kind of architecture. Okay, let's explore those.
+
+00:12:43.380 --> 00:12:45.600
+The first pathway is adaptive strategy management.
+
+00:12:45.600 --> 00:12:47.020
+What does that look like in practice?
+
+00:12:47.020 --> 00:12:50.660
+This is the framework detecting and breaking unproductive loops.
+
+00:12:50.660 --> 00:12:54.860
+So if the system observes the failure signature of step repetition
+
+00:12:54.860 --> 00:12:59.340
+five times in a row, the adaptive manager has to intervene. It steps in.
+
+00:12:59.340 --> 00:13:03.060
+It doesn't let the SLM burn another 20 minutes trying the same failed thing.
+
+00:13:03.060 --> 00:13:07.080
+It forces a complete change in strategy, maybe forcing a command
+
+00:13:07.080 --> 00:13:10.640
+line reset or a jump back to the context retrieval phase,
+
+00:13:10.640 --> 00:13:14.840
+or even explicitly telling the model to consider an alternative tool.
+
+00:13:14.840 --> 00:13:16.720
+That adds a layer of meta reasoning that the
+
+00:13:16.720 --> 00:13:21.100
+current passive frameworks just don't possess. What about the second pathway?
+
+00:13:21.100 --> 00:13:23.500
+Guided exploration and context filtering.
+
+00:13:23.500 --> 00:13:26.380
+This is designed to fight context loss, right? Exactly.
+
+00:13:26.380 --> 00:13:29.580
+Since we know the React-style models are too chatty and fill their memory
+
+00:13:29.580 --> 00:13:33.560
+too fast, the framework needs to act as a highly efficient secretary.
+
+00:13:33.560 --> 00:13:35.020
+A secretary. I like that.
+
+00:13:35.020 --> 00:13:38.660
+Instead of feeding the model every single line of terminal output,
+
+00:13:38.660 --> 00:13:41.100
+the framework should actively curate, summarize,
+
+00:13:41.100 --> 00:13:44.240
+and filter only the most relevant tool outputs and observations
+
+00:13:44.240 --> 00:13:48.180
+before feeding them back into the model's limited context window.
+
+00:13:48.180 --> 00:13:50.880
+This prevents that rapid context overload.
+
+00:13:50.880 --> 00:13:54.860
+And the third pathway, which really reinforces our practical guidance,
+
+00:13:54.860 --> 00:13:58.700
+is the necessity of robust, independent verification layers.
+
+00:13:58.700 --> 00:14:03.140
+We need architecture that assumes the SLM is going to lie about its success.
+
+00:14:03.140 --> 00:14:05.760
+Assume it's wrong until proven right. Exactly.
+
+00:14:05.760 --> 00:14:10.340
+This layer has to operate entirely separate from the model's reasoning process.
+
+00:14:10.340 --> 00:14:12.660
+It's not enough to check if the code compiles.
+
+00:14:12.660 --> 00:14:15.520
+You need independent execution environments that
+
+00:14:15.520 --> 00:14:18.580
+run the full test suite and validation scripts.
+
+00:14:18.580 --> 00:14:21.440
+This is the only way to catch those destructive,
+
+00:14:21.440 --> 00:14:26.140
+high-impact false positives before they get merged into a live code base.
+
+00:14:26.140 --> 00:14:28.480
+If we connect this back to the bigger picture,
+
+00:14:28.480 --> 00:14:32.420
+this work entirely reframes the challenge of sustainable AI.
+
+00:14:32.420 --> 00:14:35.100
+It's no longer just a hardware or a model problem.
+
+00:14:35.100 --> 00:14:37.260
+It's an architectural design problem.
+
+00:14:37.260 --> 00:14:39.600
+The goal is no longer just making models smaller
+
+00:14:39.600 --> 00:14:41.950
+or making agents marginally more accurate.
+
+00:14:41.950 --> 00:14:46.040
+The goal is designing the surrounding scaffolding to be intelligent enough to
+
+00:14:46.040 --> 00:14:48.080
+effectively manage the inherent weaknesses
+
+00:14:48.080 --> 00:14:50.240
+and limitations of those small models.
+
+00:14:50.240 --> 00:14:53.720
+Making the entire system both effective and genuinely sustainable.
+
+00:14:53.720 --> 00:14:57.280
+That's the challenge. And that leaves you with a final thought to mull over.
+
+00:14:57.280 --> 00:15:00.920
+If we are truly serious about sustainable and accessible AI,
+
+00:15:00.920 --> 00:15:04.020
+the hard work might not be in the billions of parameters.
+
+00:15:04.020 --> 00:15:06.660
+But in the intelligent scaffolding we design to prevent
+
+00:15:06.660 --> 00:15:09.479
+the small ones from wasting energy running in circles.

@@ -1,0 +1,316 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.620
+<v Host 1>Imagine you ask a coding assistant to fix a bug,
+
+00:00:03.620 --> 00:00:07.000
+<v Host 1>and a few minutes later it tells you that the job is done.
+
+00:00:07.000 --> 00:00:10.120
+<v Host 1>You open the file, and nothing works.
+
+00:00:10.620 --> 00:00:12.260
+<v Host 2>I've had that week.
+
+00:00:12.260 --> 00:00:13.700
+<v Host 1>Everybody has.
+
+00:00:13.700 --> 00:00:16.060
+<v Host 1>Today's paper is about a tool that refuses
+
+00:00:16.060 --> 00:00:18.420
+<v Host 1>to believe the model when it says that.
+
+00:00:18.420 --> 00:00:21.540
+<v Host 1>It's called AutoSE, and it comes from the Software
+
+00:00:21.540 --> 00:00:24.900
+<v Host 1>Engineering Research Center at IIIT Hyderabad.
+
+00:00:24.900 --> 00:00:29.400
+<v Host 1>The authors are Aviral Gupta, Arihant Tripathy,
+
+00:00:29.400 --> 00:00:33.180
+<v Host 1>Pavan Harshit, Aneesh Sambu and Karthik Vaidhyanathan.
+
+00:00:33.180 --> 00:00:38.200
+<v Host 1>It was accepted at ICSE 2027, in the tools and demos track.
+
+00:00:38.200 --> 00:00:40.480
+<v Host 2>Okay, set the scene for me.
+
+00:00:40.480 --> 00:00:43.100
+<v Host 1>So, most coding agents are built around huge
+
+00:00:43.100 --> 00:00:46.080
+<v Host 1>models that run in somebody else's data center.
+
+00:00:46.080 --> 00:00:50.040
+<v Host 2>Which is fine, unless your code is confidential, or you can't afford the bill.
+
+00:00:50.040 --> 00:00:53.660
+<v Host 1>Right. In that case you run a small open model on your own computer.
+
+00:00:53.660 --> 00:00:56.720
+<v Host 1>The trouble is that the agents weren't designed for that,
+
+00:00:56.720 --> 00:01:00.300
+<v Host 1>and things go wrong in ways that are hard to see.
+
+00:01:00.300 --> 00:01:01.820
+<v Host 2>Give me an example.
+
+00:01:01.820 --> 00:01:03.840
+<v Host 1>My favorite one is about the context window,
+
+00:01:03.840 --> 00:01:06.160
+<v Host 1>which is how much text the model can read at once.
+
+00:01:06.160 --> 00:01:10.980
+<v Host 1>A program like Ollama serves about four thousand tokens by default,
+
+00:01:10.980 --> 00:01:12.960
+<v Host 1>whatever the model itself supports.
+
+00:01:12.960 --> 00:01:15.880
+<v Host 1>If you send more than that, you don't get an error.
+
+00:01:15.880 --> 00:01:16.540
+<v Host 2>Okay.
+
+00:01:16.540 --> 00:01:19.820
+<v Host 1>It cuts off the beginning of your message and answers anyway.
+
+00:01:19.820 --> 00:01:22.680
+<v Host 2>Hang on. The beginning is where the instructions are.
+
+00:01:22.680 --> 00:01:23.700
+<v Host 1>Exactly.
+
+00:01:23.700 --> 00:01:26.940
+<v Host 1>The authors sent a request of about ten thousand tokens,
+
+00:01:26.940 --> 00:01:29.640
+<v Host 1>and the model had read roughly two thousand of them.
+
+00:01:29.640 --> 00:01:32.200
+<v Host 1>The reply looked completely normal.
+
+00:01:32.200 --> 00:01:35.600
+<v Host 2>That's a little scary. So what does AutoSE do about it?
+
+00:01:35.600 --> 00:01:40.120
+<v Host 1>It asks the server how much it will really accept, and plans around that number.
+
+00:01:40.120 --> 00:01:44.180
+<v Host 1>Then on every round, it compares what it sent with what the server says it read.
+
+00:01:44.180 --> 00:01:46.500
+<v Host 1>If something was cut, it tells you.
+
+00:01:46.500 --> 00:01:50.740
+<v Host 2>Okay, that's the reading side. What about the model claiming that it's finished?
+
+00:01:50.740 --> 00:01:54.640
+<v Host 1>For bigger jobs, the tool starts by writing a numbered list of requirements.
+
+00:01:55.220 --> 00:01:57.740
+<v Host 1>Every later stage has to report on each one.
+
+00:01:57.740 --> 00:02:01.280
+<v Host 1>At the end, ordinary code reads that list.
+
+00:02:01.280 --> 00:02:04.820
+<v Host 1>If the model says it succeeded while requirement three is still unverified,
+
+00:02:04.820 --> 00:02:08.400
+<v Host 1>the tool overrules it and sends it back to work.
+
+00:02:08.400 --> 00:02:10.940
+<v Host 2>So the model doesn't get to mark its own homework.
+
+00:02:10.940 --> 00:02:13.720
+<v Host 1>It does do the checking, but it can't hide a gap.
+
+00:02:13.720 --> 00:02:16.980
+<v Host 1>The stage that validates the work isn't even given a tool for
+
+00:02:16.980 --> 00:02:20.380
+<v Host 1>editing files, so all it can do is report what's missing.
+
+00:02:20.380 --> 00:02:23.560
+<v Host 2>Does it go through all of that when I just want to rename a variable?
+
+00:02:23.560 --> 00:02:28.040
+<v Host 1>No. There are three levels. Spark handles questions and small edits.
+
+00:02:28.040 --> 00:02:31.860
+<v Host 1>Craft plans the work, does it, and then checks it.
+
+00:02:31.860 --> 00:02:34.780
+<v Host 1>Forge adds a design stage before all that.
+
+00:02:34.780 --> 00:02:38.520
+<v Host 1>One quick call to the model picks the level, unless you pick it yourself.
+
+00:02:38.520 --> 00:02:41.860
+<v Host 2>And what stops it from running something terrible on my laptop?
+
+00:02:41.860 --> 00:02:45.300
+<v Host 1>Shell commands and network requests wait for your approval.
+
+00:02:45.300 --> 00:02:48.060
+<v Host 1>File edits go straight through, because people who get
+
+00:02:48.060 --> 00:02:50.780
+<v Host 1>asked about every tiny edit stop reading the questions.
+
+00:02:50.780 --> 00:02:54.820
+<v Host 1>But every edit is recorded, so you can look at the changes and undo them.
+
+00:02:54.820 --> 00:02:59.100
+<v Host 2>Alright, the big question. Is it any better at fixing bugs?
+
+00:02:59.100 --> 00:03:01.380
+<v Host 1>On the main benchmark, no.
+
+00:03:01.380 --> 00:03:03.980
+<v Host 1>They took forty two recent issues from real projects,
+
+00:03:03.980 --> 00:03:07.120
+<v Host 1>and ran three agents with the same two small models.
+
+00:03:07.120 --> 00:03:11.620
+<v Host 1>That makes eighty four attempts for each agent. AutoSE solved four.
+
+00:03:11.620 --> 00:03:16.620
+<v Host 1>mini-SWE-agent solved six, and OpenHands solved three.
+
+00:03:16.620 --> 00:03:19.400
+<v Host 2>Out of eighty four? Those are all tiny numbers.
+
+00:03:19.400 --> 00:03:21.720
+<v Host 1>They are, and the authors say so.
+
+00:03:21.720 --> 00:03:25.220
+<v Host 1>The ranges overlap so much that you can't rank the three.
+
+00:03:25.220 --> 00:03:28.660
+<v Host 1>Their reading is that with models this small, the model sets the limit,
+
+00:03:28.660 --> 00:03:31.060
+<v Host 1>and the agent around it doesn't change that much.
+
+00:03:31.060 --> 00:03:32.680
+<v Host 2>Then why would I pick this one?
+
+00:03:32.680 --> 00:03:35.920
+<v Host 1>Well, there was a second test, with a larger model and twenty
+
+00:03:35.920 --> 00:03:38.360
+<v Host 1>much longer tasks, where you have to build a whole feature.
+
+00:03:38.360 --> 00:03:42.320
+<v Host 1>AutoSE passed twenty nine percent of the target tests.
+
+00:03:42.320 --> 00:03:44.840
+<v Host 1>The other two were at zero, and just under two percent.
+
+00:03:44.840 --> 00:03:46.460
+<v Host 2>That's a big gap.
+
+00:03:46.460 --> 00:03:50.860
+<v Host 1>It is, but there's a catch. Nobody finished a single task.
+
+00:03:50.860 --> 00:03:53.900
+<v Host 1>A lot of the gap is there because AutoSE committed its work in
+
+00:03:53.900 --> 00:03:57.040
+<v Host 1>twelve of the twenty tasks, while the others managed that once each.
+
+00:03:57.040 --> 00:03:59.900
+<v Host 1>The benchmark only grades work that's been committed.
+
+00:03:59.900 --> 00:04:03.480
+<v Host 2>So part of the win is just remembering to hand in the assignment.
+
+00:04:03.480 --> 00:04:04.660
+<v Host 1>Pretty much.
+
+00:04:04.660 --> 00:04:08.000
+<v Host 1>Although if you've ever graded assignments, you know that counts for a lot.
+
+00:04:08.000 --> 00:04:10.880
+<v Host 2>Did they try it with actual people?
+
+00:04:10.880 --> 00:04:11.240
+<v Host 1>They did.
+
+00:04:11.240 --> 00:04:13.580
+<v Host 1>Twenty one students installed it on their own
+
+00:04:13.580 --> 00:04:15.500
+<v Host 1>computers and used it on their own projects.
+
+00:04:15.500 --> 00:04:18.120
+<v Host 1>Fourteen agreed that it helped them make progress,
+
+00:04:18.120 --> 00:04:22.320
+<v Host 1>and fifteen could see how the changes related to what they'd asked for.
+
+00:04:22.320 --> 00:04:23.500
+<v Host 2>And the complaints?
+
+00:04:23.500 --> 00:04:27.160
+<v Host 1>Speed, mostly. Eight people found the response time unacceptable.
+
+00:04:27.640 --> 00:04:30.820
+<v Host 1>Four said that their laptop slowed down, froze or crashed.
+
+00:04:30.820 --> 00:04:31.520
+<v Host 2>Ouch.
+
+00:04:31.520 --> 00:04:33.960
+<v Host 1>Only five finished their task completely,
+
+00:04:33.960 --> 00:04:35.520
+<v Host 1>though another seven got part of the way.
+
+00:04:35.520 --> 00:04:38.960
+<v Host 2>These were students in the authors' own course, weren't they?
+
+00:04:38.960 --> 00:04:42.240
+<v Host 1>Yes, and the paper lists that as a limitation.
+
+00:04:42.240 --> 00:04:46.160
+<v Host 1>It was also a small study, and each benchmark task was run only once.
+
+00:04:46.160 --> 00:04:49.540
+<v Host 2>I like that they put all of that in the paper. So where does it leave us?
+
+00:04:49.540 --> 00:04:52.340
+<v Host 1>I think the useful idea is that if you're working with a small model,
+
+00:04:52.340 --> 00:04:54.940
+<v Host 1>you should expect it to fail quite often.
+
+00:04:54.940 --> 00:04:58.360
+<v Host 1>So you judge the agent by what happens then. Does it tell you?
+
+00:04:58.360 --> 00:05:02.380
+<v Host 1>Can you check what it claims? Can you undo what it did?
+
+00:05:02.380 --> 00:05:04.240
+<v Host 2>That's how I'd judge a coworker, to be honest.
+
+00:05:04.240 --> 00:05:10.823
+<v Host 1>Same here. AutoSE is free and open source, and you can get it at autose.dev.
+
+00:05:10.823 --> 00:05:14.000
+<v Host 1>The paper and the code are both linked on this page.
+
+00:05:14.000 --> 00:05:17.140
+<v Host 2>And if your laptop fan starts screaming, you were warned.
+
+00:05:17.140 --> 00:05:18.270
+<v Host 1>Thanks for listening.
