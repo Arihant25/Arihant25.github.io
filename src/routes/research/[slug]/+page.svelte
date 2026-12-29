@@ -5,6 +5,7 @@
 	import 'page-flip/src/Style/stPageFlip.css';
 	import WaveSurfer from 'wavesurfer.js';
 	import { playTudum, playFlip } from '$lib/sounds';
+	import SpeedDial from '$lib/components/SpeedDial.svelte';
 	import { isPosterIntroActive } from '$lib/posterIntro';
 	import { captionAt, loadCaptions, type Caption } from '$lib/captions';
 	import { hapticTudum, hapticFlip, hapticTap, hapticStep } from '$lib/haptics';
@@ -498,29 +499,7 @@
 										CC
 									</button>
 								{/if}
-								<!-- Speed Slider -->
-								<div class="flex items-center justify-center gap-2">
-									<span class="text-xs font-medium" style="color: var(--text-secondary);">
-										Speed:
-									</span>
-									<input
-										type="range"
-										min="1"
-										max="2"
-										step="0.1"
-										value={playbackSpeed}
-										oninput={(e) => changePlaybackSpeed(parseFloat(e.currentTarget.value))}
-										class="speed-slider w-24 cursor-pointer md:w-20"
-										style:--fill="{(playbackSpeed - 1) * 100}%"
-										aria-label="Playback speed"
-									/>
-									<span
-										class="text-xs font-semibold"
-										style="color: var(--text-primary); min-width: 2rem;"
-									>
-										{playbackSpeed.toFixed(1)}x
-									</span>
-								</div>
+								<SpeedDial speed={playbackSpeed} onchange={changePlaybackSpeed} />
 
 								<!-- Time Display -->
 								<div
@@ -790,50 +769,5 @@
 		border-color: #ff5722;
 		background: #ff5722;
 		color: #fff;
-	}
-
-	/* Speed slider styles */
-	.speed-slider {
-		-webkit-appearance: none;
-		appearance: none;
-		height: 6px;
-		border-radius: 3px;
-		/* Plain colours, so the track shows in every browser: orange up to the thumb, then grey */
-		background-color: #94a3b8;
-		background-image: linear-gradient(#ff5722, #ff5722);
-		background-repeat: no-repeat;
-		background-size: var(--fill, 0%) 100%;
-		outline-offset: 4px;
-	}
-
-	.speed-slider::-webkit-slider-thumb {
-		-webkit-appearance: none;
-		appearance: none;
-		width: 14px;
-		height: 14px;
-		border-radius: 50%;
-		background: #ff5722;
-		cursor: pointer;
-		transition: all 0.2s;
-	}
-
-	.speed-slider::-webkit-slider-thumb:hover {
-		transform: scale(1.2);
-		box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.2);
-	}
-
-	.speed-slider::-moz-range-thumb {
-		width: 14px;
-		height: 14px;
-		border-radius: 50%;
-		background: #ff5722;
-		cursor: pointer;
-		border: none;
-		transition: all 0.2s;
-	}
-
-	.speed-slider::-moz-range-thumb:hover {
-		transform: scale(1.2);
-		box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.2);
 	}
 </style>

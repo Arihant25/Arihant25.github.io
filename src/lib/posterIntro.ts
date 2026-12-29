@@ -119,16 +119,34 @@ function lightField(canvas: HTMLCanvasElement, image: HTMLImageElement, posterWi
 	};
 }
 
-const SCROLL_KEYS = [' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'];
+const PAGE_KEYS = [
+	' ',
+	'Enter',
+	'Tab',
+	'ArrowUp',
+	'ArrowDown',
+	'PageUp',
+	'PageDown',
+	'Home',
+	'End'
+];
 
-/** Hold the page still by every way of scrolling it. Returns a function that lets go. */
-function lockScroll() {
+/** Ignore taps, clicks and scrolling, so nothing disturbs the intro. Returns a function that lets go. */
+function lockPage() {
 	const block = (event: Event) => {
-		if (event instanceof KeyboardEvent && !SCROLL_KEYS.includes(event.key)) return;
-		if (event.type === 'mousedown' && (event as MouseEvent).button !== 1) return;
+		if (event instanceof KeyboardEvent && !PAGE_KEYS.includes(event.key)) return;
 		if (event.cancelable) event.preventDefault();
+		event.stopPropagation();
 	};
-	const events = ['wheel', 'touchmove', 'keydown', 'mousedown'];
+	const events = [
+		'wheel',
+		'touchstart',
+		'touchmove',
+		'mousedown',
+		'click',
+		'contextmenu',
+		'keydown'
+	];
 	events.forEach((name) => window.addEventListener(name, block, { passive: false, capture: true }));
 
 	// Turns off the scrollbar too, but keeps its space so the page doesn't shift
@@ -154,11 +172,11 @@ export async function openPoster(slug: string, poster: HTMLElement) {
 	}
 
 	active = true;
-	const unlockScroll = lockScroll();
+	const unlockPage = lockPage();
 
 	const overlay = document.createElement('div');
 	overlay.setAttribute('aria-hidden', 'true');
-	overlay.style.cssText = 'position:fixed;inset:0;z-index:1000;overflow:hidden;cursor:pointer';
+	overlay.style.cssText = 'position:fixed;inset:0;z-index:1000;overflow:hidden;touch-action:none';
 	const backdrop = document.createElement('div');
 	backdrop.style.cssText = 'position:absolute;inset:0;background:#000';
 	const canvas = document.createElement('canvas');
@@ -172,12 +190,6 @@ export async function openPoster(slug: string, poster: HTMLElement) {
 	const width = height / 1.5;
 	image.style.cssText = `position:absolute;left:50%;top:50%;width:${width}px;height:${height}px;margin:${-height / 2}px 0 0 ${-width / 2}px;object-fit:cover;will-change:transform,opacity`;
 	overlay.append(backdrop, canvas, image);
-
-	// A click or a key skips straight to the page
-	let skip = () => {};
-	const skipped = new Promise<void>((resolve) => (skip = resolve));
-	overlay.addEventListener('click', skip);
-	window.addEventListener('keydown', skip);
 
 	let frame = 0;
 	try {
@@ -244,7 +256,7 @@ export async function openPoster(slug: string, poster: HTMLElement) {
 
 		// Load the page behind the black screen
 		const page = loading.then(() => goto(url));
-		await Promise.all([page, Promise.race([played, skipped])]);
+		await Promise.all([page, played]);
 
 		const target = document.querySelector<HTMLElement>('[data-poster-target]');
 		target?.animate([{ transform: 'scale(1.12)' }, { transform: 'none' }], {
@@ -258,10 +270,9 @@ export async function openPoster(slug: string, poster: HTMLElement) {
 		}).finished;
 	} finally {
 		cancelAnimationFrame(frame);
-		window.removeEventListener('keydown', skip);
 		poster.style.visibility = '';
 		overlay.remove();
-		unlockScroll();
+		unlockPage();
 		active = false;
 	}
 }
