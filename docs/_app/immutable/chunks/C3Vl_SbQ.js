@@ -1,1 +1,0 @@
-const n=new Map;function o(a){let u=n.get(a);return u||(u=new Audio(a),u.preload="auto",n.set(a,u)),u}function i(){o("/audio/tudum.mp3"),o("/audio/flip.mp3")}async function e(a,u){const t=o(a);t.volume=u,t.currentTime=0;try{return await t.play(),t}catch{return null}}const p=()=>e("/audio/tudum.mp3",.3),d=()=>e("/audio/flip.mp3",1);export{d as a,i as b,p};
